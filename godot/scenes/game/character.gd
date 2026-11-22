@@ -37,6 +37,7 @@ const VECTOR_TO_DIRECTION := {
 @export var sprite_frames: SpriteFrames
 @export var sprite_offset: Vector2
 @export var death_sound: AudioStream
+@export var entrance_speech: AudioStream
 
 var path: PackedVector2Array
 var target_position := position
@@ -57,6 +58,8 @@ func _ready() -> void:
 	if sprite_frames:
 		animated_sprite.sprite_frames = sprite_frames
 	animated_sprite.position = sprite_offset
+	
+	SfxController.play(entrance_speech)
 
 
 func _process(_delta: float) -> void:
