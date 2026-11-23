@@ -178,5 +178,6 @@ grow_horizontal = 0
 layout_mode = 2
 text = "KILL"
 
+[connection signal="died" from="Monsters/Fallen" to="." method="_on_monster_died"]
 [connection signal="hovered" from="Monsters/Fallen" to="." method="_on_monster_hovered"]
 [connection signal="pressed" from="UILayer/UIRoot/DebugButtons/KillPlayerButton" to="." method="_on_kill_player_button_pressed"]

@@ -1,7 +1,7 @@
 class_name Character
 extends Node2D
 
-signal died
+signal died(character: Character)
 
 enum Direction {
 	S,
@@ -128,4 +128,4 @@ func _on_animation_finished() -> void:
 		_state = State.IDLE
 	if _state == State.DIE:
 		print("died")
-		died.emit()
+		died.emit(self)

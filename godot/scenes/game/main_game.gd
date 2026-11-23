@@ -94,8 +94,10 @@ func _on_monster_hovered(monster_reference: Node2D) -> void:
 	hovered_target = monster_reference
 
 
-func _on_monster_died(monster_position: Vector2) -> void:
-	var monster_tile := pathing_layer.local_to_map(monster_position) - Vector2i(0, 1)
+func _on_monster_died(monster: Monster) -> void:
+	print("died xd")
+	var monster_tile := pathing_layer.local_to_map(monster.position) - Vector2i(0, 1)
+	print(monster_tile)
 	astar.set_point_solid(monster_tile, false)
 	monster_tiles.erase(monster_tile)
 
