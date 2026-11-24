@@ -11,10 +11,16 @@ func _ready() -> void:
 
 
 func _on_mouse_entered() -> void:
-	outline_shader.set_shader_parameter(&"enabled", true)
-	hovered.emit(self)
+	if _state != State.DIE:
+		outline_shader.set_shader_parameter(&"enabled", true)
+		hovered.emit(self)
 
 
 func _on_mouse_exited() -> void:
 	outline_shader.set_shader_parameter(&"enabled", false)
+	hovered.emit(null)
+
+
+func _die() -> void:
+	super._die()
 	hovered.emit(null)
