@@ -8,10 +8,18 @@
 [ext_resource type="SpriteFrames" uid="uid://beniwhjk8toqy" path="res://resources/sprite_frames/player_frames.tres" id="4_qsdf0"]
 [ext_resource type="PackedScene" uid="uid://cfva5va3e1qqu" path="res://scenes/game/monster.tscn" id="5_qsdf0"]
 [ext_resource type="AudioStream" uid="uid://c4nmsftevwmii" path="res://audio/sfx/Diablo I Character Speech/Warrior/Wario97.wav" id="5_vde2q"]
+[ext_resource type="AudioStream" uid="uid://cy4n8gq2bkkkh" path="res://audio/sfx/PC _ Computer - Diablo _ Diablo_ Hellfire - Miscellaneous - Sound Effects/misc/dead.wav" id="5_xgagw"]
+[ext_resource type="AudioStream" uid="uid://cqqt7ofr831qv" path="res://audio/sfx/PC _ Computer - Diablo _ Diablo_ Hellfire - Miscellaneous - Sound Effects/misc/swing.wav" id="6_cn0rj"]
 [ext_resource type="AudioStream" uid="uid://byicqjd5mtxav" path="res://audio/sfx/monsters/falld1.wav" id="6_i2osx"]
 [ext_resource type="Texture2D" uid="uid://2m3amnlkju7p" path="res://art/hud/PC _ Computer - Diablo _ Diablo_ Hellfire - Miscellaneous - HUD.png" id="6_rpywg"]
 [ext_resource type="PackedScene" uid="uid://brt4e2uh753mt" path="res://scenes/menus/pause_menu.tscn" id="7_ef7fl"]
 [ext_resource type="AudioStream" uid="uid://b74suynm45lyt" path="res://audio/sfx/monsters/falld2.wav" id="7_vde2q"]
+[ext_resource type="AudioStream" uid="uid://coustnfl8ku3w" path="res://audio/sfx/PC _ Computer - Diablo _ Diablo_ Hellfire - Miscellaneous - Sound Effects/misc/swing2.wav" id="7_xgagw"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_vde2q"]
+streams_count = 2
+stream_0/stream = ExtResource("6_cn0rj")
+stream_1/stream = ExtResource("7_xgagw")
 
 [sub_resource type="Gradient" id="Gradient_nybob"]
 offsets = PackedFloat32Array(0, 0.6586103)
@@ -67,7 +75,9 @@ walk_durations = Dictionary[int, float]({
 })
 sprite_frames = ExtResource("4_qsdf0")
 sprite_offset = Vector2(0, -16)
+death_sound = ExtResource("5_xgagw")
 entrance_speech = ExtResource("5_vde2q")
+attack_sound = SubResource("AudioStreamRandomizer_vde2q")
 
 [node name="Camera" type="Camera2D" parent="Player" unique_id=1943653516]
 offset = Vector2(0, 65)

@@ -38,6 +38,7 @@ const VECTOR_TO_DIRECTION := {
 @export var sprite_offset: Vector2
 @export var death_sound: AudioStream
 @export var entrance_speech: AudioStream
+@export var attack_sound: AudioStream
 
 var path: PackedVector2Array
 var target_position := position
@@ -103,6 +104,7 @@ func attack(target: Node2D) -> void:
 
 	target_character = target
 	_state = State.ATTACK
+	SfxController.play(attack_sound)
 
 
 func _die() -> void:
