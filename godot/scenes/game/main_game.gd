@@ -102,7 +102,7 @@ func _on_monster_died(monster: Monster) -> void:
 	monster_tiles.erase(monster_tile)
 
 
-func _on_player_died() -> void:
+func _on_player_died(_character: Character) -> void:
 	GameController.lose_game()
 
 
