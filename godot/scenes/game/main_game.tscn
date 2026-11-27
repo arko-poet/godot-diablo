@@ -63,16 +63,6 @@ unique_name_in_owner = true
 z_index = 1
 y_sort_enabled = true
 position = Vector2(-32, 32)
-walk_durations = Dictionary[int, float]({
-0: 0.2,
-1: 0.4,
-2: 0.2,
-3: 0.2,
-4: 0.2,
-5: 0.4,
-6: 0.2,
-7: 0.2
-})
 sprite_frames = ExtResource("4_qsdf0")
 sprite_offset = Vector2(0, -16)
 death_sound = ExtResource("5_xgagw")
@@ -91,6 +81,7 @@ unique_name_in_owner = true
 [node name="Fallen" parent="Monsters" unique_id=89642833 instance=ExtResource("5_qsdf0")]
 position = Vector2(-256, 48)
 death_sound = SubResource("AudioStreamRandomizer_25xmc")
+walk_duration = 0.0
 
 [node name="TileMaps" type="Node2D" parent="." unique_id=519143164]
 y_sort_enabled = true

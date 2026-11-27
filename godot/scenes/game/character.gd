@@ -32,13 +32,13 @@ const VECTOR_TO_DIRECTION := {
 	Vector2i(1, 1): Direction.E,
 }
 
-@export var walk_durations: Dictionary[Direction, float]
 @export var attack_animation_hit_frame: int
 @export var sprite_frames: SpriteFrames
 @export var sprite_offset: Vector2
 @export var death_sound: AudioStream
 @export var entrance_speech: AudioStream
 @export var attack_sound: AudioStream
+@export var walk_duration: float
 
 var path: PackedVector2Array
 var target_position := position
@@ -78,7 +78,10 @@ func move() -> void:
 	_direction = VECTOR_TO_DIRECTION[Vector2i((target_position - position).sign())]
 
 	var tween = create_tween()
-	tween.tween_property(self, ^"position", target_position, walk_durations[_direction])
+	var duration = walk_duration
+	if _direction == Direction.NE or _direction == Direction.SW:
+		duration *= 2
+	tween.tween_property(self, ^"position", target_position, duration)
 	_state = State.WALK
 
 	await tween.finished
