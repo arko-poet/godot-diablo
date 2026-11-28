@@ -15,11 +15,22 @@
 [ext_resource type="PackedScene" uid="uid://brt4e2uh753mt" path="res://scenes/menus/pause_menu.tscn" id="7_ef7fl"]
 [ext_resource type="AudioStream" uid="uid://b74suynm45lyt" path="res://audio/sfx/monsters/falld2.wav" id="7_vde2q"]
 [ext_resource type="AudioStream" uid="uid://coustnfl8ku3w" path="res://audio/sfx/PC _ Computer - Diablo _ Diablo_ Hellfire - Miscellaneous - Sound Effects/misc/swing2.wav" id="7_xgagw"]
+[ext_resource type="AudioStream" uid="uid://b7r6l84x56yim" path="res://audio/sfx/PC _ Computer - Diablo _ Diablo_ Hellfire - Miscellaneous - Sound Effects/misc/walk1.wav" id="9_stils"]
+[ext_resource type="AudioStream" uid="uid://b6wb7vq1557gc" path="res://audio/sfx/PC _ Computer - Diablo _ Diablo_ Hellfire - Miscellaneous - Sound Effects/misc/walk2.wav" id="10_mssxc"]
+[ext_resource type="AudioStream" uid="uid://b3qirvxqk2nj7" path="res://audio/sfx/PC _ Computer - Diablo _ Diablo_ Hellfire - Miscellaneous - Sound Effects/misc/walk3.wav" id="11_dp4e7"]
+[ext_resource type="AudioStream" uid="uid://bwlgnboa384xs" path="res://audio/sfx/PC _ Computer - Diablo _ Diablo_ Hellfire - Miscellaneous - Sound Effects/misc/walk4.wav" id="12_wyrr4"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_vde2q"]
 streams_count = 2
 stream_0/stream = ExtResource("6_cn0rj")
 stream_1/stream = ExtResource("7_xgagw")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_xgagw"]
+streams_count = 4
+stream_0/stream = ExtResource("9_stils")
+stream_1/stream = ExtResource("10_mssxc")
+stream_2/stream = ExtResource("11_dp4e7")
+stream_3/stream = ExtResource("12_wyrr4")
 
 [sub_resource type="Gradient" id="Gradient_nybob"]
 offsets = PackedFloat32Array(0, 0.6586103)
@@ -68,6 +79,7 @@ sprite_offset = Vector2(0, -16)
 death_sound = ExtResource("5_xgagw")
 entrance_speech = ExtResource("5_vde2q")
 attack_sound = SubResource("AudioStreamRandomizer_vde2q")
+walking_sound = SubResource("AudioStreamRandomizer_xgagw")
 
 [node name="Camera" type="Camera2D" parent="Player" unique_id=1943653516]
 offset = Vector2(0, 65)

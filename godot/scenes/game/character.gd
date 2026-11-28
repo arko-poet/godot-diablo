@@ -39,6 +39,7 @@ const VECTOR_TO_DIRECTION := {
 @export var entrance_speech: AudioStream
 @export var attack_sound: AudioStream
 @export var walk_duration: float
+@export var walking_sound: AudioStream
 
 var path: PackedVector2Array
 var target_position := position
@@ -82,13 +83,17 @@ func move() -> void:
 	if _direction == Direction.NE or _direction == Direction.SW:
 		duration *= 2
 	tween.tween_property(self, ^"position", target_position, duration)
-	_state = State.WALK
+	SfxController.play(walking_sound)
+	if _state != State.WALK:
+		#SfxController.register_looping_stream(walking_sound)
+		_state = State.WALK
 
 	await tween.finished
 	if path:
 		move()
 	else:
 		_state = State.IDLE
+		#SfxController.deregister_looping_stream(walking_sound)
 
 
 func hit(_damage: int) -> void:
