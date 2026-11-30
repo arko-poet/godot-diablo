@@ -40,6 +40,11 @@ const VECTOR_TO_DIRECTION := {
 @export var attack_sound: AudioStream
 @export var walk_duration: float
 @export var walking_sound: AudioStream
+@export var hp: int = 1:
+	set(value):
+		hp = value
+		if hp <= 0:
+			_die()
 
 var path: PackedVector2Array
 var target_position := position
@@ -96,10 +101,8 @@ func move() -> void:
 		#SfxController.deregister_looping_stream(walking_sound)
 
 
-func hit(_damage: int) -> void:
-	_state = State.DIE
-	#SfxController.play(death_sound)
-	_die()
+func hit(damage: int) -> void:
+	hp -= damage
 
 
 func attack(target: Node2D) -> void:
@@ -129,7 +132,7 @@ func _on_frame_changed() -> void:
 		_state == State.ATTACK and target_character
 		and animated_sprite.frame == attack_animation_hit_frame
 	):
-		target_character.hit(0)
+		target_character.hit(1)
 
 
 func _on_animation_finished() -> void:

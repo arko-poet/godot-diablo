@@ -80,6 +80,7 @@ death_sound = ExtResource("5_xgagw")
 entrance_speech = ExtResource("5_vde2q")
 attack_sound = SubResource("AudioStreamRandomizer_vde2q")
 walking_sound = SubResource("AudioStreamRandomizer_xgagw")
+hp = 10
 
 [node name="Camera" type="Camera2D" parent="Player" unique_id=1943653516]
 offset = Vector2(0, 65)
@@ -94,6 +95,7 @@ unique_name_in_owner = true
 position = Vector2(-256, 48)
 death_sound = SubResource("AudioStreamRandomizer_25xmc")
 walk_duration = 0.0
+hp = 3
 
 [node name="TileMaps" type="Node2D" parent="." unique_id=519143164]
 y_sort_enabled = true
