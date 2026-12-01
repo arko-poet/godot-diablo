@@ -7,6 +7,7 @@
 script = ExtResource("1_qhwh2")
 attack_animation_hit_frame = 10
 walk_duration = 0.2
+hp = 3
 
 [node name="AnimatedSprite" type="AnimatedSprite2D" parent="." unique_id=2035798934]
 unique_name_in_owner = true

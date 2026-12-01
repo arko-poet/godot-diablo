@@ -19,6 +19,8 @@
 [ext_resource type="AudioStream" uid="uid://b6wb7vq1557gc" path="res://audio/sfx/PC _ Computer - Diablo _ Diablo_ Hellfire - Miscellaneous - Sound Effects/misc/walk2.wav" id="10_mssxc"]
 [ext_resource type="AudioStream" uid="uid://b3qirvxqk2nj7" path="res://audio/sfx/PC _ Computer - Diablo _ Diablo_ Hellfire - Miscellaneous - Sound Effects/misc/walk3.wav" id="11_dp4e7"]
 [ext_resource type="AudioStream" uid="uid://bwlgnboa384xs" path="res://audio/sfx/PC _ Computer - Diablo _ Diablo_ Hellfire - Miscellaneous - Sound Effects/misc/walk4.wav" id="12_wyrr4"]
+[ext_resource type="AudioStream" uid="uid://2xbrinujvgtr" path="res://audio/sfx/monsters/fallh1.wav" id="16_dp4e7"]
+[ext_resource type="AudioStream" uid="uid://chnrav5iu7g2l" path="res://audio/sfx/monsters/fallh2.wav" id="17_wyrr4"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_vde2q"]
 streams_count = 2
@@ -48,6 +50,11 @@ fill_to = Vector2(1, 0.5)
 streams_count = 2
 stream_0/stream = ExtResource("6_i2osx")
 stream_1/stream = ExtResource("7_vde2q")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_c0ynf"]
+streams_count = 2
+stream_0/stream = ExtResource("16_dp4e7")
+stream_1/stream = ExtResource("17_wyrr4")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qsdf0"]
 texture = ExtResource("4_11nld")
@@ -95,7 +102,8 @@ unique_name_in_owner = true
 position = Vector2(-256, 48)
 death_sound = SubResource("AudioStreamRandomizer_25xmc")
 walk_duration = 0.0
-hp = 3
+hit_sound = SubResource("AudioStreamRandomizer_c0ynf")
+hp = 4
 
 [node name="TileMaps" type="Node2D" parent="." unique_id=519143164]
 y_sort_enabled = true
