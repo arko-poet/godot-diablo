@@ -22,6 +22,7 @@ sprite_offset = Vector2(0, -32)
 [node name="AnimatedSprite" parent="." index="0" unique_id=2035798934]
 material = SubResource("ShaderMaterial_rp4s5")
 sprite_frames = ExtResource("4_rp4s5")
+animation = &"HIT_W"
 
 [node name="MouseHoverArea" type="Area2D" parent="." index="1" unique_id=1266226067]
 position = Vector2(0, -32)

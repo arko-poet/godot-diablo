@@ -19,6 +19,7 @@ enum State {
 	WALK,
 	ATTACK,
 	DIE,
+	HIT
 }
 
 const VECTOR_TO_DIRECTION := {
@@ -107,7 +108,7 @@ func move() -> void:
 
 
 func hit(damage: int) -> void:
-	print("HIT")
+	_state = State.HIT
 	SfxController.play(hit_sound)
 	hp -= damage
 
