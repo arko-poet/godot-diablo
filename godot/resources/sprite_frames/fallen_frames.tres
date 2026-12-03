@@ -2870,7 +2870,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mtyd6")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"HIT_E",
 "speed": 22.0
 }, {
@@ -2908,7 +2908,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_vmcc2")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"HIT_N",
 "speed": 22.0
 }, {
@@ -2946,7 +2946,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1m8ee")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"HIT_NE",
 "speed": 22.0
 }, {
@@ -2984,7 +2984,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_xt6qm")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"HIT_NW",
 "speed": 22.0
 }, {
@@ -3022,7 +3022,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_oa3ey")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"HIT_S",
 "speed": 22.0
 }, {
@@ -3060,7 +3060,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_w7iut")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"HIT_SE",
 "speed": 22.0
 }, {
@@ -3098,7 +3098,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_dmnn3")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"HIT_SW",
 "speed": 22.0
 }, {
@@ -3136,7 +3136,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ymghv")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"HIT_W",
 "speed": 22.0
 }, {
