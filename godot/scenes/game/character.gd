@@ -54,6 +54,7 @@ const VECTOR_TO_DIRECTION := {
 var path: PackedVector2Array
 var target_position := position
 var target_character: Node2D
+var movement_tween : Tween
 var _direction := Direction.SE:
 	set(value):
 		_direction = value
@@ -89,17 +90,17 @@ func move() -> void:
 
 	_direction = VECTOR_TO_DIRECTION[Vector2i((target_position - position).sign())]
 
-	var tween = create_tween()
 	var duration = walk_duration
 	if _direction == Direction.NE or _direction == Direction.SW:
 		duration *= 2
-	tween.tween_property(self, ^"position", target_position, duration)
+	movement_tween = create_tween()
+	movement_tween.tween_property(self, ^"position", target_position, duration)
 	SfxController.play(walking_sound)
 	if _state != State.WALK:
 		#SfxController.register_looping_stream(walking_sound)
 		_state = State.WALK
 
-	await tween.finished
+	await movement_tween.finished
 	if path:
 		move()
 	else:
@@ -108,6 +109,7 @@ func move() -> void:
 
 
 func hit(damage: int) -> void:
+	movement_tween.stop()
 	_state = State.HIT
 	SfxController.play(hit_sound)
 	hp -= damage
