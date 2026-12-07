@@ -2947,9 +2947,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_a4gfi")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"HIT_E",
-"speed": 5.0
+"speed": 22.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -2970,9 +2970,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_m0acf")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"HIT_N",
-"speed": 5.0
+"speed": 22.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -2993,9 +2993,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gqgwg")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"HIT_NE",
-"speed": 5.0
+"speed": 22.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -3016,9 +3016,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ie0rq")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"HIT_NW",
-"speed": 5.0
+"speed": 22.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -3039,9 +3039,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_yy38k")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"HIT_S",
-"speed": 5.0
+"speed": 22.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -3062,9 +3062,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_865po")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"HIT_SE",
-"speed": 5.0
+"speed": 22.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -3085,9 +3085,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_u6kq8")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"HIT_SW",
-"speed": 5.0
+"speed": 22.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -3108,9 +3108,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_j12fx")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"HIT_W",
-"speed": 5.0
+"speed": 22.0
 }, {
 "frames": [{
 "duration": 1.0,
