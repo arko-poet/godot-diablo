@@ -109,7 +109,8 @@ func move() -> void:
 
 
 func hit(damage: int) -> void:
-	movement_tween.stop()
+	if movement_tween:
+		movement_tween.stop()
 	_state = State.HIT
 	SfxController.play(hit_sound)
 	hp -= damage
