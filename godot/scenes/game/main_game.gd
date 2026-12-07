@@ -108,3 +108,23 @@ func _on_player_died(_character: Character) -> void:
 
 func _on_kill_player_button_pressed() -> void:
 	player.hit(666)
+
+
+func _on_move_mosnter_button_pressed() -> void:
+	print(monsters)
+	for monster in monsters.get_children():
+		print(monster)
+		var monster_cell := pathing_layer.local_to_map(monster.position)
+		var player_cell := pathing_layer.local_to_map(player.position)
+		var path := astar.get_point_path(monster_cell, player_cell, true)
+		print(monster_cell)
+		print(player_cell)
+		print(path)
+		if path.size() == 0:
+			continue
+		elif path.size() == 2 or path.size() == 1:
+			monster.attack(player)
+		else:
+			path.remove_at(0)
+			path.remove_at(path.size() - 1)
+			monster.path = path

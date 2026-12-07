@@ -101,7 +101,6 @@ unique_name_in_owner = true
 [node name="Fallen" parent="Monsters" unique_id=89642833 instance=ExtResource("5_qsdf0")]
 position = Vector2(-256, 48)
 death_sound = SubResource("AudioStreamRandomizer_25xmc")
-walk_duration = 0.0
 hit_sound = SubResource("AudioStreamRandomizer_c0ynf")
 hp = 4
 
@@ -201,6 +200,11 @@ grow_horizontal = 0
 layout_mode = 2
 text = "KILL"
 
+[node name="MoveMosnterButton" type="Button" parent="UILayer/UIRoot/DebugButtons" unique_id=1444165057]
+layout_mode = 2
+text = "Monster Move"
+
 [connection signal="died" from="Monsters/Fallen" to="." method="_on_monster_died"]
 [connection signal="hovered" from="Monsters/Fallen" to="." method="_on_monster_hovered"]
 [connection signal="pressed" from="UILayer/UIRoot/DebugButtons/KillPlayerButton" to="." method="_on_kill_player_button_pressed"]
+[connection signal="pressed" from="UILayer/UIRoot/DebugButtons/MoveMosnterButton" to="." method="_on_move_mosnter_button_pressed"]
