@@ -76,11 +76,15 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	if movement_tween and not movement_tween.is_running() and _state == State.WALK:
+		_state = State.IDLE # TODO this is just band aid, need to change movement logic
 	if path and _state == State.IDLE:
 		move()
 
 
 func move() -> void:
+	#if movement_tween and movement_tween.is_running():
+		#await movement_tween.finished
 	print("MOVE")
 	target_position = path[0]
 	path.remove_at(0)

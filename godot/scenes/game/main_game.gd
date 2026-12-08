@@ -38,6 +38,7 @@ func _process(_delta: float) -> void:
 	mouse_tile.text = "%s" % pathing_layer.local_to_map(get_local_mouse_position())
 	player_tile.text = "%s" % pathing_layer.local_to_map(player.target_position)
 
+	_on_move_mosnter_button_pressed()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
