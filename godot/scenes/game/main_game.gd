@@ -18,7 +18,7 @@ var hovered_target: Node2D
 
 @onready var canvas_modulate: CanvasModulate = %CanvasModulate
 
-@onready var monsters: Node = %Monsters
+@onready var characters: Node2D = %Characters
 
 
 func _ready() -> void:
@@ -85,8 +85,10 @@ func _setup_astar() -> void:
 
 
 func _initialise_monster_tiles() -> void:
-	for monster: Monster in monsters.get_children():
-		var monster_tile := pathing_layer.local_to_map(monster.position) - Vector2i(0, 1)
+	for character: Character in characters.get_children():
+		if character == player:
+			continue
+		var monster_tile := pathing_layer.local_to_map(character.position) - Vector2i(0, 1)
 		monster_tiles.append(monster_tile)
 		astar.set_point_solid(monster_tile)
 
@@ -112,8 +114,10 @@ func _on_kill_player_button_pressed() -> void:
 
 
 func _on_move_mosnter_button_pressed() -> void:
-	print(monsters)
-	for monster in monsters.get_children():
+	print(characters)
+	for monster in characters.get_children():
+		if monster == player:
+			continue
 		print(monster)
 		var monster_cell := pathing_layer.local_to_map(monster.position)
 		var player_cell := pathing_layer.local_to_map(player.position)

@@ -113,6 +113,7 @@ func move() -> void:
 
 
 func hit(damage: int) -> void:
+	print("HIT")
 	if movement_tween:
 		movement_tween.stop()
 	_state = State.HIT

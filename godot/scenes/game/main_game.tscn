@@ -76,10 +76,12 @@ y_sort_enabled = true
 script = ExtResource("1_7qhhq")
 bgm = ExtResource("2_noi7s")
 
-[node name="Player" parent="." unique_id=1563933497 instance=ExtResource("3_11nld")]
+[node name="Characters" type="Node2D" parent="." unique_id=292964250]
 unique_name_in_owner = true
-z_index = 1
 y_sort_enabled = true
+
+[node name="Player" parent="Characters" unique_id=1563933497 instance=ExtResource("3_11nld")]
+unique_name_in_owner = true
 position = Vector2(-32, 32)
 sprite_frames = ExtResource("4_qsdf0")
 sprite_offset = Vector2(0, -16)
@@ -89,16 +91,13 @@ attack_sound = SubResource("AudioStreamRandomizer_vde2q")
 walking_sound = SubResource("AudioStreamRandomizer_xgagw")
 hp = 10
 
-[node name="Camera" type="Camera2D" parent="Player" unique_id=1943653516]
+[node name="Camera" type="Camera2D" parent="Characters/Player" unique_id=1943653516]
 offset = Vector2(0, 65)
 
-[node name="PointLight2D" type="PointLight2D" parent="Player" unique_id=1738590230]
+[node name="PointLight2D" type="PointLight2D" parent="Characters/Player" unique_id=1738590230]
 texture = SubResource("GradientTexture2D_11nld")
 
-[node name="Monsters" type="Node" parent="." unique_id=1344132737]
-unique_name_in_owner = true
-
-[node name="Fallen" parent="Monsters" unique_id=89642833 instance=ExtResource("5_qsdf0")]
+[node name="Fallen" parent="Characters" unique_id=89642833 instance=ExtResource("5_qsdf0")]
 position = Vector2(-256, 48)
 death_sound = SubResource("AudioStreamRandomizer_25xmc")
 hit_sound = SubResource("AudioStreamRandomizer_c0ynf")
@@ -204,7 +203,7 @@ text = "KILL"
 layout_mode = 2
 text = "Monster Move"
 
-[connection signal="died" from="Monsters/Fallen" to="." method="_on_monster_died"]
-[connection signal="hovered" from="Monsters/Fallen" to="." method="_on_monster_hovered"]
+[connection signal="died" from="Characters/Fallen" to="." method="_on_monster_died"]
+[connection signal="hovered" from="Characters/Fallen" to="." method="_on_monster_hovered"]
 [connection signal="pressed" from="UILayer/UIRoot/DebugButtons/KillPlayerButton" to="." method="_on_kill_player_button_pressed"]
 [connection signal="pressed" from="UILayer/UIRoot/DebugButtons/MoveMosnterButton" to="." method="_on_move_mosnter_button_pressed"]
