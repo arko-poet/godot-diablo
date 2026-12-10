@@ -65,6 +65,7 @@ var _state := State.IDLE:
 		_update_animation()
 
 @onready var animated_sprite: AnimatedSprite2D = %AnimatedSprite
+@onready var position_label: Label = %PositionLabel
 
 
 func _ready() -> void:
@@ -80,6 +81,8 @@ func _process(_delta: float) -> void:
 		_state = State.IDLE # TODO this is just band aid, need to change movement logic
 	if path and _state == State.IDLE:
 		move()
+	
+	position_label.text = "(%.1f, %.1f)" % [position.x, position.y]
 
 
 func move() -> void:
