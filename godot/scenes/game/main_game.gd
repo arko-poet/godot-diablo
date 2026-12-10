@@ -45,10 +45,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			if hovered_target:
 				var monster_cell := pathing_layer.local_to_map(hovered_target.position) - Vector2i(0, 1)
-				print(monster_cell)
 				var player_cell := pathing_layer.local_to_map(player.target_position)
 				var path := astar.get_point_path(player_cell, monster_cell, true)
-				print(path)
 				if path.size() == 0:
 					return
 				elif path.size() == 2 or path.size() == 1:
@@ -61,7 +59,6 @@ func _unhandled_input(event: InputEvent) -> void:
 				var target_cell := pathing_layer.local_to_map(pathing_layer.get_local_mouse_position()) - Vector2i.ONE
 				var player_cell := pathing_layer.local_to_map(player.target_position)
 				var path := astar.get_point_path(player_cell, target_cell)
-				print("move path = %s" % path)
 				if not path:
 					return
 				path.remove_at(0) # the first one is where player already is
@@ -98,9 +95,7 @@ func _on_monster_hovered(monster_reference: Node2D) -> void:
 
 
 func _on_monster_died(monster: Monster) -> void:
-	print("died xd")
 	var monster_tile := pathing_layer.local_to_map(monster.position) - Vector2i(0, 1)
-	print(monster_tile)
 	astar.set_point_solid(monster_tile, false)
 	monster_tiles.erase(monster_tile)
 
@@ -114,17 +109,12 @@ func _on_kill_player_button_pressed() -> void:
 
 
 func _on_move_mosnter_button_pressed() -> void:
-	print(characters)
 	for monster in characters.get_children():
 		if monster == player:
 			continue
-		print(monster)
 		var monster_cell := pathing_layer.local_to_map(monster.position)
 		var player_cell := pathing_layer.local_to_map(player.position)
 		var path := astar.get_point_path(monster_cell, player_cell, true)
-		print(monster_cell)
-		print(player_cell)
-		print(path)
 		if path.size() == 0:
 			continue
 		elif path.size() == 2 or path.size() == 1:
