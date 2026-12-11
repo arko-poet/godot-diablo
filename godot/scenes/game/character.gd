@@ -44,9 +44,6 @@ const VECTOR_TO_DIRECTION := {
 @export var hit_sound: AudioStream
 @export var hp: int:
 	set(value):
-		print("---")
-		print(self)
-		print(value)
 		hp = value
 		if hp <= 0:
 			_die()
@@ -88,7 +85,6 @@ func _process(_delta: float) -> void:
 func move() -> void:
 	#if movement_tween and movement_tween.is_running():
 		#await movement_tween.finished
-	print("MOVE")
 	target_position = path[0]
 	path.remove_at(0)
 
@@ -116,7 +112,6 @@ func move() -> void:
 
 
 func hit(damage: int) -> void:
-	print("HIT")
 	if movement_tween:
 		movement_tween.stop()
 	_state = State.HIT
@@ -125,7 +120,6 @@ func hit(damage: int) -> void:
 
 
 func attack(target: Node2D) -> void:
-	print("ATTACK")
 	if _state != State.IDLE:
 		return
 
@@ -139,7 +133,6 @@ func attack(target: Node2D) -> void:
 
 
 func _die() -> void:
-	print("DIE")
 	_state = State.DIE
 	SfxController.play(death_sound)
 
@@ -153,17 +146,14 @@ func _on_frame_changed() -> void:
 		_state == State.ATTACK and target_character
 		and animated_sprite.frame == attack_animation_hit_frame
 	):
-		print("attack hit")
 		target_character.hit(1)
 
 
 func _on_animation_finished() -> void:
-	print("state %s " % _state)
 	if _state == State.HIT:
 		_state = State.IDLE
 	if _state == State.ATTACK:
 		_state = State.IDLE
 	if _state == State.DIE:
-		print("died")
 		died.emit(self)
 		
